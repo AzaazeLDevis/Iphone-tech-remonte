@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ремонт телефонов в Москве</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1b3e;
+      --navy-mid: #162350;
+      --navy-light: #1e3070;
+      --accent: #e8eef8;
+      --white: #ffffff;
+      --gold: #c9a84c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'PT Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    header {
+      position: relative;
+      background: var(--navy);
+      padding: 80px 24px 70px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(30,48,112,.9) 0%, transparent 70%),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 59px,
+          rgba(255,255,255,.03) 60px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 59px,
+          rgba(255,255,255,.03) 60px
+        );
+      pointer-events: none;
+    }
+
+    /* big faint phone icon */
+    header::after {
+      content: '📱';
+      position: absolute;
+      right: -20px;
+      bottom: -30px;
+      font-size: 220px;
+      opacity: .05;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Oswald', sans-serif;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+      animation: fadeDown .6s ease both;
+    }
+
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 7vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: var(--white);
+      position: relative;
+      animation: fadeDown .7s .1s ease both;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      margin-top: 18px;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      color: var(--accent);
+      opacity: .85;
+      letter-spacing: .04em;
+      animation: fadeDown .7s .2s ease both;
+    }
+
+    /* ── SERVICES ── */
+    section.services {
+      padding: 64px 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      padding: 32px 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: .88rem;
+      color: var(--accent);
+      opacity: .7;
+      line-height: 1.55;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .card:hover::after { opacity: 1; }
+
+    /* ── CTA ── */
+    section.cta {
+      background: var(--navy-mid);
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 64px 24px;
+      text-align: center;
+    }
+
+    section.cta h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    section.cta .cta-sub {
+      color: var(--accent);
+      opacity: .65;
+      font-size: .95rem;
+      margin-bottom: 36px;
+    }
+
+    .phone-number {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .06em;
+      margin-bottom: 28px;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+
+    .phone-number:hover { opacity: .8; }
+
+    .btn-call {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 44px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-call::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,.15);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+
+    .btn-call:hover::before { transform: scaleX(1); }
+    .btn-call:active { transform: scale(.97); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 28px 24px;
+      text-align: center;
+      font-size: .78rem;
+      color: var(--accent);
+      opacity: .4;
+    }
+
+    /* ── TRUST STRIP ── */
+    .trust {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding: 36px 24px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .trust-item {
+      text-align: center;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+    }
+
+    .trust-item span {
+      font-size: .78rem;
+      color: var(--accent);
+      opacity: .6;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    /* ── MODELS ── */
+    section.models {
+      padding: 64px 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .model-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .model-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .model-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      background: var(--navy-light);
+    }
+
+    .model-card.no-img img {
+      display: none;
+    }
+
+    .model-card.no-img {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 12px;
+      min-height: 120px;
+    }
+
+    .model-card span {
+      display: block;
+      padding: 10px 8px;
+      font-family: 'Oswald', sans-serif;
+      font-size: .82rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: .8;
+    }
+
+    .models-group-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      text-align: left;
+      padding-left: 2px;
+    }
+
+    .model-card.highlight {
+      border-color: rgba(201,168,76,.3);
+      background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    }
+
+    .model-card.highlight span {
+      color: var(--gold);
+      opacity: 1;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header>
+    <div class="badge">Москва · Быстро · Надёжно</div>
+    <h1>Ремонт<br /><span>телефонов</span></h1>
+    <p class="subtitle">Быстро, качественно, с гарантией</p>
+  </header>
+
+  <!-- TRUST STRIP -->
+  <div class="trust">
+    <div class="trust-item"><strong>1 день</strong><span>Срок ремонта</span></div>
+    <div class="trust-item"><strong>6 мес</strong><span>Гарантия</span></div>
+    <div class="trust-item"><strong>500+</strong><span>Клиентов</span></div>
+    <div class="trust-item"><strong>0 ₽</strong><span>Диагностика</span></div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <p class="section-label">Наши услуги</p>
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🖥️</span>
+        <h3>Замена экрана</h3>
+        <p>Заменим разбитое стекло или дисплей за несколько часов. Оригинальные и совместимые запчасти.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔋</span>
+        <h3>Замена батареи</h3>
+        <p>Телефон быстро разряжается? Восстановим ёмкость аккумулятора с гарантией на замену.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💧</span>
+        <h3>Чистка от воды</h3>
+        <p>Попал в воду? Не выключайте телефон — срочно привозите. Профессиональная ультразвуковая чистка.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Готовы помочь прямо сейчас</h2>
+    <p class="cta-sub">Позвоните нам — ответим и проконсультируем бесплатно</p>
+    <a class="phone-number" href="tel:+79990000000">+7 999 000-00-00</a>
+    <br />
+    <a class="btn-call" href="tel:+79990000000">📞 Позвонить нам</a>
+  </section>
+
+  <!-- IPHONE MODELS -->
+  <section class="models">
+    <p class="section-label">Работаем со всеми моделями Apple</p>
+    <div class="models-group-label">iPhone 17 — новейшая линейка</div>
+    <div class="models-grid">
+      <div class="model-card highlight">
+        <img src="https://www.apple.com/newsroom/images/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/article/Apple-iPhone-17-Pro-hero-250909_inline.jpg.large.jpg" alt="iPhone 17 Pro Max" loading="lazy" onerror="this.parentElement.classList.add('no-img')" />
+        <span>iPhone 17 Pro Max</span>
+      </div>
+      <div class="model-card highlight">
+        <img src="https://www.apple.com/newsroom/images/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/article/Apple-iPhone-17-Pro-hero-250909_inline.jpg.large.jpg" alt="iPhone 17 Pro" loading="lazy" onerror="this.parentElement.classList.add('no-img')" />
+        <span>iPhone 17 Pro</span>
+      </div>
+      <div class="model-card highlight">
+        <img src="https://www.apple.com/newsroom/images/2025/09/apple-introduces-iphone-air/article/Apple-iPhone-Air-hero-250909_inline.jpg.large.jpg" alt="iPhone Air" loading="lazy" onerror="this.parentElement.classList.add('no-img')" />
+        <span>iPhone Air</span>
+      </div>
+      <div class="model-card highlight">
+        <img src="https://www.apple.com/newsroom/images/2025/09/apple-debuts-iphone-17/article/Apple-iPhone-17-hero-250909_inline.jpg.large.jpg" alt="iPhone 17" loading="lazy" onerror="this.parentElement.classList.add('no-img')" />
+        <span>iPhone 17</span>
+      </div>
+    </div>
+
+    <div class="models-group-label" style="margin-top:36px;">Предыдущие поколения</div>
+    <div class="models-grid">
+      <div class="model-card">
+        <img src="https://www.apple.com/newsroom/images/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/article/Apple-iPhone-16-Pro-hero-240909_inline.jpg.large.jpg" alt="iPhone 16 Pro" loading="lazy" onerror="this.parentElement.classList.add('no-img')" />
+        <span>iPhone 16 Pro / Pro Max</span>
+      </div>
+      <div class="model-card">
+        <img src="https://www.apple.com/newsroom/images/2024/09/apple-introduces-iphone-16-and-iphone-16-plus/article/Apple-iPhone-16-hero-240909_inline.jpg.large.jpg" alt="iPhone 16" loading="lazy" onerror="this.parentElement.classList.add('no-img')" />
+        <span>iPhone 16 / 16 Plus</span>
+      </div>
+      <div class="model-card">
+        <img src="https://www.apple.com/newsroom/images/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/article/Apple-iPhone-15-Pro-lineup-hero-230912_inline.jpg.large.jpg" alt="iPhone 15 Pro" loading="lazy" onerror="this.parentElement.classList.add('no-img')" />
+        <span>iPhone 15 Pro / Pro Max</span>
+      </div>
+      <div class="model-card">
+        <img src="https://www.apple.com/newsroom/images/2023/09/apple-introduces-iphone-15-and-iphone-15-plus/article/Apple-iPhone-15-hero-230912_inline.jpg.large.jpg" alt="iPhone 15" loading="lazy" onerror="this.parentElement.classList.add('no-img')" />
+        <span>iPhone 15 / 15 Plus</span>
+      </div>
+      <div class="model-card">
+        <img src="https://www.apple.com/newsroom/images/product/iphone/standard/Apple-iPhone-14-Pro-iPhone-14-Pro-Max-hero-220907_inline.jpg.large.jpg" alt="iPhone 14 Pro" loading="lazy" onerror="this.parentElement.classList.add('no-img')" />
+        <span>iPhone 14 / Pro / Max</span>
+      </div>
+      <div class="model-card">
+        <img src="https://www.apple.com/newsroom/images/product/iphone/standard/Apple-iPhone-13-hero-091421-inline.jpg.large.jpg" alt="iPhone 13" loading="lazy" onerror="this.parentElement.classList.add('no-img')" />
+        <span>iPhone 13 и старше</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Ремонт телефонов в Москве. Все права защищены.
+  </footer>
+
+</body>
+</html>
